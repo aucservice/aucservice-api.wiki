@@ -29,7 +29,8 @@ $ curl -X POST -H "Content-Type: application/json" -d '{"username": "user", "pas
 200 OK:
 ```
 {
-    "message": "User registered successfully"
+    "message": "User registered successfully",
+    "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6InVzZXIzIiwiZXhwIjoxNjQyNjE3NzI4fQ.StruCGDu_ZTGzqVtxMln7h4_yuVD_Q9q1blQyzUeC_o"
 }
 ```
 
