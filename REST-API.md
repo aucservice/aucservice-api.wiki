@@ -16,6 +16,44 @@ $ curl http://$URL
 {"name": "aucservice"}
 ```
 
+# Register user
+
+## Request sample:
+
+```
+$ curl -X POST -H "Content-Type: application/json" -d '{"username": "user", "password": "password"}' http://$URL/register
+```
+
+## Response samples:
+
+200 OK:
+```
+{
+    "message": "User registered successfully"
+}
+```
+
+409 CONFLICT:
+```
+{
+    "message": "User user already exists"
+}
+```
+
+400 BAD REQUEST:
+```
+{
+    "message": "Password is too short"
+}
+```
+
+400 BAD REQUEST:
+```
+{
+    "message": "Username is not valid"
+}
+```
+
 # Sign in user
 
 ## Request sample:
