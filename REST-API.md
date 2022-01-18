@@ -103,37 +103,7 @@ curl -H "Authorization: Bearer $TOKEN" -X GET $URL/users
 }
 ```
 
-403 FORBIDDEN:
-
-```
-{
-    "message": "Login is required"
-}
-```
-
-400 BAD REQUEST:
-
-```
-{
-    "message": "Incorrect header"
-}
-```
-
-400 BAD REQUEST:
-
-```
-{
-    "message": "Token is not valid"
-}
-```
-
-400 BAD REQUEST:
-
-```
-{
-    "message": "Token is expired"
-}
-```
+See [[login errors|Login-Errors]].
 
 # Get current user name
 
@@ -153,34 +123,4 @@ curl -H "Authorization: Bearer $T" -X GET $URL/whoami
 }
 ```
 
-403 FORBIDDEN:
-
-```
-{
-    "message": "Login is required"
-}
-```
-
-400 BAD REQUEST:
-
-```
-{
-    "message": "Incorrect header"
-}
-```
-
-400 BAD REQUEST:
-
-```
-{
-    "message": "Token is not valid"
-}
-```
-
-400 BAD REQUEST:
-
-```
-{
-    "message": "Token is expired"
-}
-```
+See [[login errors|Login-Errors]].
