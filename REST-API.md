@@ -2,13 +2,13 @@ Here will be the description of REST API requests
 
 # Get name
 
-## Request sample:
+## Request sample
 
 ```
 $ curl http://$URL
 ```
 
-## Response sample:
+## Response sample
 
 200 OK:
 
@@ -18,13 +18,13 @@ $ curl http://$URL
 
 # Register user
 
-## Request sample:
+## Request sample
 
 ```
 $ curl -X POST -H "Content-Type: application/json" -d '{"username": "user", "password": "password"}' http://$URL/register
 ```
 
-## Response samples:
+## Response samples
 
 200 OK:
 ```
@@ -56,13 +56,13 @@ $ curl -X POST -H "Content-Type: application/json" -d '{"username": "user", "pas
 
 # Sign in user
 
-## Request sample:
+## Request sample
 
 ```
 $ curl -X GET -H "Content-Type: application/json" -d '{"username": "user", "password": "pass"}' http://$URL/login
 ```
 
-## Response samples:
+## Response samples
 
 200 OK:
 
@@ -80,4 +80,57 @@ $ curl -X GET -H "Content-Type: application/json" -d '{"username": "user", "pass
 
 ```
 {"message": "User user does not exist"}
+```
+
+# Get list of users
+
+## Request sample
+
+```
+curl -H "Authorization: Bearer $TOKEN" -X GET http://$URL/users
+```
+
+## Response samples
+
+200 OK:
+
+```
+{
+    "users": [
+        "user",
+        "user2"
+    ]
+}
+```
+
+403 FORBIDDEN:
+
+```
+{
+    "message": "Login is required"
+}
+```
+
+400 BAD REQUEST:
+
+```
+{
+    "message": "Incorrect header"
+}
+```
+
+400 BAD REQUEST:
+
+```
+{
+    "message": "Token is not valid"
+}
+```
+
+400 BAD REQUEST:
+
+```
+{
+    "message": "Token is expired"
+}
 ```
