@@ -5,7 +5,7 @@ Here will be the description of REST API requests
 ## Request sample
 
 ```
-$ curl $URL
+$ curl -X GET $URL
 ```
 
 ## Response sample
@@ -360,3 +360,42 @@ $ curl -H "Authorization: Bearer $T" -X DELETE $URL/my_bid/A
 ```
 
 See [[login errors|Login-Errors]].
+
+# Get bids for all lots
+
+## Request samples
+
+```
+$ curl -X GET $URL/bids
+```
+
+## Response samples
+
+200 OK:
+
+```
+{
+    "A": [
+        {
+            "lot_id": "A",
+            "username": "user2",
+            "amount": 1000,
+            "timestamp": 1642531986
+        },
+        {
+            "lot_id": "A",
+            "username": "herman",
+            "amount": 1000,
+            "timestamp": 1642532158
+        }
+    ],
+    "B": [
+        {
+            "lot_id": "B",
+            "username": "herman",
+            "amount": 10,
+            "timestamp": 1642532330
+        }
+    ]
+}
+```
