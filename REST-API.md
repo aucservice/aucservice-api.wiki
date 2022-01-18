@@ -306,6 +306,14 @@ $ curl -H "Authorization: Bearer $T" -H "Content-Type: application/json" -d '{"a
 }
 ```
 
+400 BAD REQUEST:
+
+```
+{
+    "message": "amount must be positive integer"
+}
+```
+
 See [[login errors|Login-Errors]].
 
 # Get current user's bid on some lot
