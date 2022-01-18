@@ -1,1 +1,1 @@
-Welcome to the aucservice-api wiki!
+See [[REST API|REST-API]].
