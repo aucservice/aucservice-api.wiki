@@ -54,7 +54,7 @@ $ curl -X POST -H "Content-Type: application/json" -d '{"username": "user", "pas
 }
 ```
 
-# Sign in user
+# Sign user in
 
 ## Request sample
 
@@ -82,12 +82,33 @@ $ curl -X GET -H "Content-Type: application/json" -d '{"username": "user", "pass
 {"message": "User user does not exist"}
 ```
 
+# Refresh login token
+
+## Request sample
+
+```
+$ curl -H "Authorization: Bearer $T" -X GET $URL/refresh
+```
+
+## Response samples
+
+200 OK:
+
+```
+{
+    "username": "user",
+    "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6InVzZXIiLCJleHAiOjE2NDI1OTk1NDh9.nQiVe4hU9jPcV73zZcnOXdZIVbwlRj-Co02qISNO2sw"
+}
+```
+
+See [[login errors|Login-Errors]].
+
 # Get list of users
 
 ## Request sample
 
 ```
-curl -H "Authorization: Bearer $TOKEN" -X GET $URL/users
+curl -H "Authorization: Bearer $T" -X GET $URL/users
 ```
 
 ## Response samples
