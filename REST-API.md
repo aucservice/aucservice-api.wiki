@@ -236,6 +236,14 @@ $ curl -H "Authorization: Bearer $T" -H "Content-Type: application/json" -d '{"t
 }
 ```
 
+400 BAD REQUEST (when json is incorrect):
+
+```
+{
+    "message": "Incorrect header (json is required)"
+}
+```
+
 See [[login errors|Login-Errors]].
 
 # Delete lot item
@@ -255,6 +263,98 @@ curl -H "Authorization: Bearer $T" -H "Content-Type: application/json" -X DELETE
 ```
 {
     "message": "Lot item A does not exist"
+}
+```
+
+See [[login errors|Login-Errors]].
+
+# Place a bid (by current user) on some lot
+
+## Request sample
+
+```
+$ curl -H "Authorization: Bearer $T" -H "Content-Type: application/json" -d '{"amount": 1000}' -X PUT $URL/my_bid/A
+```
+
+## Response samples
+
+201 CREATED:
+
+```
+{
+    "lot_id": "A",
+    "username": "herman",
+    "amount": 1000,
+    "timestamp": 1642530143
+}
+```
+
+409 CONFLICT:
+
+```
+{
+    "message": "Bid for lot item A by herman already exists"
+}
+```
+
+400 BAD REQUEST (when json is incorrect):
+
+```
+{
+    "message": "Incorrect header (json is required)"
+}
+```
+
+See [[login errors|Login-Errors]].
+
+# Get current user's bid on some lot
+
+## Request sample
+
+```
+$ curl -H "Authorization: Bearer $T" -X GET $URL/my_bid/A
+```
+
+## Response samples
+
+200 OK:
+
+```
+{
+    "lot_id": "A",
+    "username": "herman",
+    "amount": 1000,
+    "timestamp": 1642530538
+}
+```
+
+404 NOT FOUND:
+
+```
+{
+    "message": "Bid for lot A by herman does not exist"
+}
+```
+
+See [[login errors|Login-Errors]].
+
+# Delete current user's bid on some lot
+
+## Request sample
+
+```
+$ curl -H "Authorization: Bearer $T" -X DELETE $URL/my_bid/A
+```
+
+## Response samples
+
+204 NO CONTENT
+
+404 NOT FOUND:
+
+```
+{
+    "message": "Bid for lot A by herman does not exist"
 }
 ```
 
