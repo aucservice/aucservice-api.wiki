@@ -151,7 +151,7 @@ See [[login errors|Login-Errors]].
 ## Request sample
 
 ```
-$ curl -H "Authorization: Bearer $T" -X GET $URL/lot/A
+$ curl -X GET $URL/lot/A
 ```
 
 ## Response samples
@@ -180,7 +180,7 @@ $ curl -H "Authorization: Bearer $T" -X GET $URL/lot/A
 ## Request sample
 
 ```
-$ curl -H "Authorization: Bearer $T" -X GET $URL/lots
+$ curl -X GET $URL/lots
 ```
 
 ## Response samples
