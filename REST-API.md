@@ -290,11 +290,11 @@ $ curl -H "Authorization: Bearer $T" -H "Content-Type: application/json" -d '{"a
 }
 ```
 
-409 CONFLICT:
+404 NOT FOUND:
 
 ```
 {
-    "message": "Bid for lot item A by herman already exists"
+	"message": "Lot item A does not exist"
 }
 ```
 
